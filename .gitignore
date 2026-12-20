@@ -1,0 +1,25 @@
+.DS_Store
+**/.DS_Store
+.classpath
+.project
+org*
+*.jar
+etc/tempo/wal/*
+etc/tempo/blocks/*
+.env.local
+node_modules/
+.terraform*
+.env
+sha-my-actions.sh
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Device dumps hold your location, device names and serial numbers
+*dump*.json
+devices.json
