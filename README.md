@@ -1,42 +1,152 @@
-Dirigera Prometheus Exporter
+# Dirigera Prometheus exporter
 
-This container polls a Dirigera hub (using a Python client) for outlet metrics and exposes them for Prometheus.
+Reads the devices on an [IKEA Dirigera](https://www.ikea.com/) hub and exposes
+them as Prometheus metrics: whether plugs are on, how much power they use and
+have used in total, and the temperature, humidity and battery level that sensors
+report. It talks to the hub on your own network with the
+[Leggin/dirigera](https://github.com/Leggin/dirigera) library and never
+contacts IKEA.
 
-Quick start
+I wrote it to keep an eye on a dehumidifier and a motorhome, and the story is in
+[The Dehumidifier Works, I Have Graphs](https://mahoney.nu/blog/dirigera_exporter/).
 
-1. Copy `.env.example` to `.env` and fill in your credentials.
+## Metrics
 
-2. Build and run with Docker Compose (on a Raspberry Pi aarch64):
+Every device on the hub gets these, labelled with `device_id`, `name` and
+`type`:
+
+| Metric | What it is |
+| --- | --- |
+| `dirigera_device_present` | 1 for every device the hub lists |
+| `dirigera_device_on` | 1 when the device is on |
+| `dirigera_device_power_watts` | current power, for devices that measure it |
+| `dirigera_device_battery_percent` | battery level, only for devices with a battery |
+| `dirigera_device_temperature_celsius` | temperature, only for devices that report it |
+| `dirigera_device_humidity_percent` | relative humidity, only for devices that report it |
+| `dirigera_device_last_seen_timestamp` | when the hub last heard from the device, as a Unix timestamp |
+
+Plugs also get these, labelled with `device_id` and `name`. A device counts as a
+plug when its type contains `outlet` or `plug`, or its name contains `outlet`.
+
+| Metric | What it is |
+| --- | --- |
+| `dirigera_outlet_on` | 1 when the plug is on |
+| `dirigera_outlet_power_watts` | current power |
+| `dirigera_outlet_current_active_power_watts` | current power, only when the plug reports it |
+| `dirigera_outlet_current_amps` | current in amperes, only when the plug reports it |
+| `dirigera_outlet_current_voltage_volts` | voltage, only when the plug reports it |
+| `dirigera_outlet_total_energy_consumed` | the plug's own energy counter, in kWh |
+
+The usual `python_*` and `process_*` metrics from the Prometheus client are
+there too.
+
+## Settings
+
+| Variable | Default | What it is |
+| --- | --- | --- |
+| `DIRIGERA_HOST` | none, required | IP address or name of the hub. `IP` or `HOST` also work. |
+| `DIRIGERA_TOKEN` | none, required | API token for the hub, see below. `TOKEN` also works. |
+| `POLL_INTERVAL` | `30` | seconds between reads from the hub |
+| `METRICS_PORT` | `8000` | port for `/metrics` |
+
+The exporter also reads a `.env` file in the folder it runs from.
+[.env.example](.env.example) has all four.
+
+### Getting a token
+
+The token comes from the hub itself. Install the library on any computer on the
+same network, run its `generate-token` command with the hub's address, and press
+the action button under the hub when it asks:
 
 ```bash
-docker compose up --build -d
+pip install dirigera
+generate-token 192.168.1.10
 ```
 
-3. Verify metrics at `http://<host>:8000/metrics` (the exporter exposes Prometheus metrics on `/metrics`).
+The token gives full control over the hub, so keep it in `.env` or your
+container settings, never in Git or an image. [SECURITY.md](SECURITY.md) has
+more.
 
-Prometheus scrape config example
+## Running it
 
-Add this to your Prometheus `scrape_configs`:
+Images for `linux/arm64`, such as a Raspberry Pi with a 64-bit OS, are
+published to `ghcr.io/free-kittens/dirigera-exporter`. Each release has its own
+tag, such as `1.0.0`, and `latest` follows the newest.
+
+With Docker Compose:
+
+```yaml
+services:
+  dirigera-exporter:
+    image: ghcr.io/free-kittens/dirigera-exporter:1.0.0
+    container_name: dirigera-exporter
+    env_file: .env
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+```
+
+Or with plain Docker:
+
+```bash
+docker run -d --name dirigera-exporter --env-file .env -p 8000:8000 \
+  ghcr.io/free-kittens/dirigera-exporter:1.0.0
+```
+
+Don't put quotes around the values in `.env` when using `docker run`. Docker
+keeps them as part of the value, and the hub then refuses the token. Compose
+removes them.
+
+Then check `http://<host>:8000/metrics`. The first values show up after the
+first poll.
+
+### Prometheus
 
 ```yaml
 scrape_configs:
-  - job_name: 'dirigera-exporter'
+  - job_name: dirigera
     static_configs:
-      - targets: ['<exporter-host>:8000']
+      - targets: ["<exporter-host>:8000"]
 ```
 
-Files
+## Known limits
 
-- [docker-compose.yml](docker-compose.yml)
-- [Dockerfile](Dockerfile)
-- [app/main.py](app/main.py)
-- [.env.example](.env.example)
+- **Missing values become zero.** A device that doesn't report power, or
+  reports something that isn't a number, shows 0 watts and "off" instead of
+  having no value. Battery, temperature, humidity and the extra plug values are
+  left out when missing.
+- **Removed devices stay.** A device that is removed or renamed keeps its last
+  values until the exporter restarts.
+- **Chatty logs.** The exporter logs at debug level, including the raw device
+  list from the hub, so the logs contain your device names.
+- **The library isn't pinned.** The image installs Leggin/dirigera from its
+  `main` branch when it is built, so two builds of the same code can differ.
+- **ARM only.** There's no image for regular PCs (`amd64`) yet.
 
-Notes
+## Development
 
-- The code attempts to use a few common Dirigera client APIs. If the installed client exposes a different interface, update `build_client()` and `DirigeraAdapter.list_devices()` in `app/main.py`.
-- The exporter looks for devices with type or name containing "outlet" or "plug". Adjust `find_outlets()` if your device types differ.
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env    # then fill in your hub and token
+python app/main.py
+```
 
-License
+`scripts/dump_devices.py --out devices.json` saves everything the hub reports
+about your devices, which helps when a device's values don't show up. The file
+contains your device names, so don't attach it to an issue as it is.
 
-[MIT](LICENSE)
+Pull requests run [Ruff](https://docs.astral.sh/ruff/), check that the app
+imports, and build and start the image. To check locally:
+
+```bash
+ruff check .
+docker build -t dirigera-exporter .
+```
+
+A release is a tag such as `v1.0.1` on `main`. Its workflow publishes the image.
+
+## License
+
+[MIT](LICENSE). Thanks to [Leggin](https://github.com/Leggin/dirigera) for the
+library that does the actual talking to the hub.
