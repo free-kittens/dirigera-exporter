@@ -23,3 +23,7 @@ __pycache__/
 # Device dumps hold your location, device names and serial numbers
 *dump*.json
 devices.json
+
+# Generated SBOMs
+*.sbom
+*.spdx.json
