@@ -1,4 +1,3 @@
-import os
 import app.main as m
 from dotenv import load_dotenv
 load_dotenv()
