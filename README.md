@@ -70,7 +70,7 @@ more.
 ## Running it
 
 Images are published to `ghcr.io/free-kittens/dirigera-exporter`. Each release
-has its own tag, such as `1.0.0`, and `latest` follows the newest. From
+has its own tag, such as `1.1.0`, and `latest` follows the newest. From
 version 1.1.0 they run on `linux/amd64` (regular PCs and servers) and
 `linux/arm64`, such as a Raspberry Pi with a 64-bit OS. Older versions are
 `linux/arm64` only.
@@ -80,7 +80,7 @@ With Docker Compose:
 ```yaml
 services:
   dirigera-exporter:
-    image: ghcr.io/free-kittens/dirigera-exporter:1.0.0
+    image: ghcr.io/free-kittens/dirigera-exporter:1.1.0
     container_name: dirigera-exporter
     env_file: .env
     ports:
@@ -92,7 +92,7 @@ Or with plain Docker:
 
 ```bash
 docker run -d --name dirigera-exporter --env-file .env -p 8000:8000 \
-  ghcr.io/free-kittens/dirigera-exporter:1.0.0
+  ghcr.io/free-kittens/dirigera-exporter:1.1.0
 ```
 
 Don't put quotes around the values in `.env` when using `docker run`. Docker
