@@ -4,7 +4,7 @@ Images are published to `ghcr.io/free-kittens/dirigera-exporter`, tagged with
 the version and `latest`. From 1.1.0 they are for `linux/amd64` and
 `linux/arm64`; earlier versions are `linux/arm64` only.
 
-## Unreleased
+## 1.1.0 (2026-12-24)
 
 No changes to the exporter itself.
 
