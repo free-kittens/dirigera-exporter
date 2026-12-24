@@ -69,9 +69,11 @@ more.
 
 ## Running it
 
-Images for `linux/arm64`, such as a Raspberry Pi with a 64-bit OS, are
-published to `ghcr.io/free-kittens/dirigera-exporter`. Each release has its own
-tag, such as `1.0.0`, and `latest` follows the newest.
+Images are published to `ghcr.io/free-kittens/dirigera-exporter`. Each release
+has its own tag, such as `1.0.0`, and `latest` follows the newest. From
+version 1.1.0 they run on `linux/amd64` (regular PCs and servers) and
+`linux/arm64`, such as a Raspberry Pi with a 64-bit OS. Older versions are
+`linux/arm64` only.
 
 With Docker Compose:
 
@@ -109,6 +111,17 @@ scrape_configs:
       - targets: ["<exporter-host>:8000"]
 ```
 
+### Checking an image
+
+From version 1.1.0 each image has a signed build provenance attestation, which
+shows that it was built by this repository's workflow from a tagged commit.
+With the [GitHub CLI](https://cli.github.com):
+
+```bash
+gh attestation verify oci://ghcr.io/free-kittens/dirigera-exporter:1.1.0 \
+  --repo free-kittens/dirigera-exporter
+```
+
 ## Known limits
 
 - **Missing values become zero.** A device that doesn't report power, or
@@ -121,7 +134,6 @@ scrape_configs:
   list from the hub, so the logs contain your device names.
 - **The library isn't pinned.** The image installs Leggin/dirigera from its
   `main` branch when it is built, so two builds of the same code can differ.
-- **ARM only.** There's no image for regular PCs (`amd64`) yet.
 
 ## Development
 

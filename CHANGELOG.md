@@ -1,12 +1,17 @@
 # Changelog
 
-Images are published to `ghcr.io/free-kittens/dirigera-exporter` for
-`linux/arm64`, tagged with the version and `latest`.
+Images are published to `ghcr.io/free-kittens/dirigera-exporter`, tagged with
+the version and `latest`. From 1.1.0 they are for `linux/amd64` and
+`linux/arm64`; earlier versions are `linux/arm64` only.
 
 ## Unreleased
 
-No changes to the exporter or the image.
+No changes to the exporter itself.
 
+- Added: images for `linux/amd64` as well as `linux/arm64`. Pull requests
+  build and test the image on both.
+- Added: each published image has a signed build provenance attestation.
+  Check it with `gh attestation verify`, as the README shows.
 - The README now covers the metrics, the settings, creating a token with
   `generate-token`, quoting in `--env-file` and the known limits.
 - CI runs Ruff, installs the requirements and imports the app on every pull
