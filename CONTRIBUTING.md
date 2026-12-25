@@ -47,7 +47,10 @@ docker build -t dirigera-exporter .
 5. Open a pull request. CI runs Ruff (with `ruff.toml`), installs the
    requirements with the Python version from the Dockerfile, checks that the
    app imports and builds the image. Pull requests are squash-merged, so the
-   title becomes the commit on `main`: make it say what the change does.
+   title becomes the commit on `main`. Titles and commit messages follow
+   [Conventional Commits](https://www.conventionalcommits.org):
+   `fix: retry when the API answers 503`, `docs: explain the settings`. A
+   `feat` leads to a minor release, a `fix` to a patch release.
 
 GitHub Actions are pinned to a full commit hash, with the version as a
 comment: `uses: actions/checkout@<40-character hash> # v7.0.1`. Keep new ones
