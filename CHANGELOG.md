@@ -8,6 +8,10 @@ the version and `latest`. From 1.1.0 they are for `linux/amd64` and
 
 - Added: each published image carries an SPDX SBOM listing what is inside it.
   See it with `docker buildx imagetools inspect ghcr.io/free-kittens/dirigera-exporter:<version> --format "{{ json .SBOM }}"`.
+- Changed: the image no longer contains git, which was only needed to install
+  the dirigera client. That takes out curl, Kerberos, LDAP and the rest of what
+  git pulls in, with most of the image's known vulnerabilities, and makes the
+  image about a third smaller.
 
 ## 1.1.0 (2026-12-24)
 
