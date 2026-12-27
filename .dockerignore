@@ -13,6 +13,7 @@ devices.json
 Dockerfile
 docker-compose.yml
 README.md
+dashboards
 *.sbom
 *.spdx.json
 .venv
