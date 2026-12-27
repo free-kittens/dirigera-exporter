@@ -4,6 +4,11 @@ Images are published to `ghcr.io/free-kittens/dirigera-exporter`, tagged with
 the version and `latest`. From 1.1.0 they are for `linux/amd64` and
 `linux/arm64`; earlier versions are `linux/arm64` only.
 
+## Unreleased
+
+- Added: a Grafana dashboard for mold risk, `dashboards/motorhome-mold.json`.
+  Import it in Grafana. The README explains what it shows.
+
 ## 1.1.1 (2026-12-27)
 
 - Added: each published image carries an SPDX SBOM listing what is inside it.

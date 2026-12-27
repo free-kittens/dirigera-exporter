@@ -111,6 +111,26 @@ scrape_configs:
       - targets: ["<exporter-host>:8000"]
 ```
 
+### Grafana dashboard
+
+[`dashboards/motorhome-mold.json`](dashboards/motorhome-mold.json) shows the
+mold risk for one temperature and humidity sensor. It compares the humidity
+with the humidity mold needs at the current temperature, from the VTT mold
+model (Hukka & Viitanen 1999): 100 % at 0 °C, 88 % at 5 °C, 82 % at 10 °C and
+80 % from 20 °C. It also shows the margin to that limit, the water in the air,
+the dew point and how much the humidity swings, which shows whether a
+dehumidifier is cycling. I made it for a motorhome, which is why the panels
+say so, but it works for any sensor that reports both values.
+
+To use it, import the file in Grafana (Dashboards, New, Import) and pick your
+Prometheus data source. The Sensor drop-down lists every device with a
+temperature. The outdoor lines use `weather_air_temperature_celsius` and
+`weather_relative_humidity_percent` from a separate weather exporter, and stay
+empty without one.
+
+The story behind it is in [Motorhome Mold: Comparing Forum Opinions to
+Measured Facts and Models](https://mahoney.nu/blog/motorhome_mold/).
+
 ### Checking an image
 
 From version 1.1.0 each image has a signed build provenance attestation, which
