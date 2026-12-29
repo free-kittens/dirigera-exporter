@@ -201,8 +201,10 @@ gh attestation verify oci://ghcr.io/free-kittens/dirigera-exporter:1.1.1 \
   values until the exporter restarts.
 - **Chatty logs.** The exporter logs at debug level, including the raw device
   list from the hub, so the logs contain your device names.
-- **The library isn't pinned.** The image installs Leggin/dirigera from its
-  `main` branch when it is built, so two builds of the same code can differ.
+- **Updates come from Dependabot.** Every Python package, the dirigera
+  library included, is pinned with its hashes in `requirements.txt`, so two
+  builds of the same commit install the same code. A new library version
+  reaches the image only through a Dependabot pull request.
 
 ## Development
 

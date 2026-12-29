@@ -15,6 +15,10 @@ the version and `latest`. From 1.1.0 they are for `linux/amd64` and
   checks that it is up to date.
 - Unit tests for plug detection and for turning what the hub reports into
   metrics, run by CI on every pull request. `pytest` runs them locally.
+- Changed: every Python package is pinned with its hashes in
+  `requirements.txt`. The dirigera library comes from PyPI as 1.6.1, the same
+  code the image installed from its `main` branch until now, so two builds of
+  the same commit install the same code. The build no longer needs git.
 
 ## 1.1.1 (2026-12-27)
 

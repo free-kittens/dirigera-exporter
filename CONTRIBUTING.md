@@ -60,6 +60,14 @@ GitHub Actions are pinned to a full commit hash, with the version as a
 comment: `uses: actions/checkout@<40-character hash> # v7.0.1`. Keep new ones
 pinned the same way. Dependabot proposes updates.
 
+Python packages are pinned too, with their hashes. Add or remove a dependency
+in `requirements.in`, never in `requirements.txt`, and regenerate the lock
+file with [uv](https://docs.astral.sh/uv/):
+
+```bash
+uv pip compile requirements.in --universal --python-version 3.15 --generate-hashes -o requirements.txt
+```
+
 ## Privacy rules
 
 The exporter runs in people's homes, so a pull request that breaks one of
