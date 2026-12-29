@@ -28,7 +28,9 @@ run the exporter locally. Before opening a pull request, run the same checks
 as CI:
 
 ```bash
+pip install -r requirements-dev.txt
 ruff check .
+pytest
 python -m compileall -q .
 (cd app && python -c "import main")
 docker build -t dirigera-exporter .
@@ -37,8 +39,10 @@ docker build -t dirigera-exporter .
 ## Making a change
 
 1. Fork the repo (or branch, if you have write access) and create a branch.
-2. Make the change. Check the change against a real hub if you have one, and
-   say in the pull request which devices you tried.
+2. Make the change. New or changed logic comes with unit tests in `tests/`,
+   using made-up devices (see the privacy rules below). Check the change
+   against a real hub if you have one, and say in the pull request which
+   devices you tried.
 3. If users will notice the change, add it to `CHANGELOG.md` under
    "Unreleased" (add the heading if it isn't there), and update the README if
    a metric or setting changes. Renaming or removing a metric breaks people's
@@ -46,7 +50,7 @@ docker build -t dirigera-exporter .
 4. Run the checks above.
 5. Open a pull request. CI runs Ruff (with `ruff.toml`), installs the
    requirements with the Python version from the Dockerfile, checks that the
-   app imports and builds the image. Pull requests are squash-merged, so the
+   app imports, runs the unit tests and builds the image. Pull requests are squash-merged, so the
    title becomes the commit on `main`. Titles and commit messages follow
    [Conventional Commits](https://www.conventionalcommits.org):
    `fix: retry when the API answers 503`, `docs: explain the settings`. A

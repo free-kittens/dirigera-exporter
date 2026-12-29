@@ -1,0 +1,4 @@
+# Test tools, on top of requirements.txt. Edit this file, then regenerate the
+# locked requirements-dev.txt:
+#   uv pip compile requirements-dev.in --python-version 3.15 --generate-hashes -o requirements-dev.txt
+pytest

@@ -218,12 +218,18 @@ about your devices, which helps when a device's values don't show up. The file
 contains your device names, so don't attach it to an issue as it is.
 
 Pull requests run [Ruff](https://docs.astral.sh/ruff/), check that the app
-imports, and build and start the image. To check locally:
+imports, run the unit tests in `tests/`, and build and start the image. To
+check locally:
 
 ```bash
+pip install -r requirements-dev.txt
 ruff check .
+pytest
 docker build -t dirigera-exporter .
 ```
+
+The tests use made-up devices shaped like what the hub reports, so they need
+no hub.
 
 A release is a tag such as `v1.0.1` on `main`. Its workflow publishes the image.
 
