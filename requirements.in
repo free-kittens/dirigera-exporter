@@ -1,0 +1,11 @@
+# What the exporter needs. Edit this file, then regenerate the locked
+# requirements.txt, which pins every package and its hashes:
+#   uv pip compile requirements.in --universal --python-version 3.15 --generate-hashes -o requirements.txt
+prometheus_client
+python-dotenv
+requests
+# The Leggin/dirigera client. 1.6.1 on PyPI is the same code as commit
+# 417f70606f1948f2cc94ecfcb5b9459272b07daa (tag v1.6.1), which the image used
+# to install from the main branch. PyPI lets pip check hashes, which a git URL
+# doesn't.
+dirigera
