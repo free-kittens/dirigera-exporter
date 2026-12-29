@@ -235,6 +235,13 @@ no hub.
 
 A release is a tag such as `v1.0.1` on `main`. Its workflow publishes the image.
 
+Every morning the `sbom-scan` workflow scans the published image and the
+Python dependencies with [Grype](https://github.com/anchore/grype) and fails
+on critical vulnerabilities that have a fix. It also checks the dependencies'
+licenses with [grant](https://github.com/anchore/grant) against
+[`.grant.yaml`](.grant.yaml), and does the same on pull requests that change
+the requirements.
+
 ## License
 
 [MIT](LICENSE). Thanks to [Leggin](https://github.com/Leggin/dirigera) for the

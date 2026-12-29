@@ -1,0 +1,104 @@
+# Scans what actually runs for known vulnerabilities and checks the licenses
+# of the Python dependencies (BL-05), from the baseline's sbom-scan template.
+#
+# Every morning Syft makes a CycloneDX SBOM of the Python packages
+# requirements.txt installs and of the published image, Grype scans each one
+# and fails on critical vulnerabilities that have a fix, and grant checks the
+# Python packages' licenses against .grant.yaml. A failed run notifies the
+# repository's owner. The SBOMs are kept as an artifact for 90 days.
+#
+# Pull requests that change the dependencies or the license policy run it too,
+# so a dependency with a license that isn't allowed can't slip in.
+#
+# After a release, set IMAGES to the new version and digest:
+#   docker buildx imagetools inspect ghcr.io/free-kittens/dirigera-exporter:<version> \
+#     --format '{{json .Manifest}}' | jq -r .digest
+name: sbom-scan
+
+on:
+  schedule:
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - requirements.txt
+      - requirements.in
+      - .grant.yaml
+      - .github/workflows/sbom-scan.yml
+
+permissions:
+  contents: read
+
+env:
+  # The published image, pinned the way it runs: name:version@sha256:...
+  IMAGES: >-
+    ghcr.io/free-kittens/dirigera-exporter:1.1.1@sha256:6f87d7134dd0d513cdeed3cb4dbae8eb8fc2633010e1e3978324b877dd9a6625
+  SYFT_VERSION: "1.58.0"
+  SYFT_SHA256: "8bf6b1b9f1cd0b9eaca595f8f4b45f5d2815850a5b0f78d31fac0023772d24e8"
+  GRYPE_VERSION: "0.124.0"
+  GRYPE_SHA256: "eac3d7bfde660dcf286c32da3e470e1dd957fe5fe31bf4b32967587b35fb28fe"
+  GRANT_VERSION: "0.8.1"
+  GRANT_SHA256: "8e0818234b7cb37a17ff5a06a1582527c2582869a5fb831ef500dc7e5b318fc1"
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15" # the same as the Dockerfile
+
+      - name: Install Syft, Grype and grant
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          for tool in syft:$SYFT_VERSION:$SYFT_SHA256 grype:$GRYPE_VERSION:$GRYPE_SHA256 grant:$GRANT_VERSION:$GRANT_SHA256; do
+            IFS=: read -r name version sha <<< "$tool"
+            file="${name}_${version}_linux_amd64.tar.gz"
+            curl -fsSLo "$RUNNER_TEMP/$file" "https://github.com/anchore/$name/releases/download/v$version/$file"
+            echo "$sha  $RUNNER_TEMP/$file" | sha256sum -c -
+            tar -xzf "$RUNNER_TEMP/$file" -C "$RUNNER_TEMP/bin" "$name"
+          done
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      # Installed packages carry their license in their metadata; the lines in
+      # requirements.txt don't. So the Python SBOM is made from a venv.
+      - name: Install the Python dependencies
+        run: |
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet -r requirements.txt
+
+      - name: SBOMs
+        run: |
+          mkdir -p sbom
+          syft "dir:$RUNNER_TEMP/venv" -o "cyclonedx-json=sbom/python.cdx.json"
+          for image in $IMAGES; do
+            name=$(echo "${image%%@*}" | tr '/:' '__')
+            syft "$image" -o "cyclonedx-json=sbom/$name.cdx.json"
+          done
+
+      - name: Vulnerabilities
+        run: |
+          status=0
+          for sbom in sbom/*.cdx.json; do
+            echo "## $sbom" >> "$GITHUB_STEP_SUMMARY"
+            grype "sbom:$sbom" --only-fixed --fail-on critical -o table | tee -a "$GITHUB_STEP_SUMMARY" || status=1
+          done
+          exit $status
+
+      # Only the Python packages: the image's Debian packages come with the
+      # base image, under licenses (GPL, LGPL and others) that are fine for an
+      # image that is only run, and they would drown the check.
+      - name: Licenses
+        if: ${{ !cancelled() }}
+        run: grant check sbom/python.cdx.json
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: sbom
+          path: sbom/
+          retention-days: 90

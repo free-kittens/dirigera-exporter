@@ -19,6 +19,10 @@ the version and `latest`. From 1.1.0 they are for `linux/amd64` and
   `requirements.txt`. The dirigera library comes from PyPI as 1.6.1, the same
   code the image installed from its `main` branch until now, so two builds of
   the same commit install the same code. The build no longer needs git.
+- Every morning CI scans the published image and the Python dependencies for
+  known vulnerabilities and fails on critical ones that have a fix, and checks
+  the dependencies' licenses against `.grant.yaml`. The SBOMs it makes are
+  kept with the run for 90 days.
 
 ## 1.1.1 (2026-12-27)
 
