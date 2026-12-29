@@ -1,3 +1,35 @@
+```ansi
+
+              [0;36m·  ·  [0m[0;32m────════[0m[0;36m░▒▓[0m[0;32m▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀[0m[0;36m▓▒░[0m[0;32m════────[0m[0;36m  ·  ·[0m
+                       [0;36m· ·[0m   [1;37mp r o m e t h e u s   e x p o r t e r[0m   [0;36m· ·[0m
+
+[0;32m┌──────────────────────────────────────────────────────────────────────────────────────────────┐[0m
+[0;32m│[0m[2;32m░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░[0m[0;32m│[0m
+[0;32m│[0m[1;37m████████[0m[2;32m░░░░░░[0m[1;37m██████[0m[2;32m░░░░[0m[1;37m████████[0m[2;32m░░░░░░[0m[1;37m██████[0m[2;32m░░░░░░[0m[1;37m██████[0m[2;32m░░░░[0m[1;37m██████████[0m[2;32m░░[0m[1;37m████████[0m[2;32m░░░░░░[0m[1;37m██████[0m[2;32m░░[0m[0;32m│[0m
+[0;32m│[0m[1;32m██[0m[2;32m░░░░░░[0m[1;32m██[0m[2;32m░░░░░░[0m[1;32m██[0m[2;32m░░░░░░[0m[1;32m██[0m[2;32m░░░░░░[0m[1;32m██[0m[2;32m░░░░░░[0m[1;32m██[0m[2;32m░░░░░░[0m[1;32m██[0m[2;32m░░░░░░[0m[1;32m██[0m[2;32m░░[0m[1;32m██[0m[2;32m░░░░░░░░░░[0m[1;32m██[0m[2;32m░░░░░░[0m[1;32m██[0m[2;32m░░[0m[1;32m██[0m[2;32m░░░░░░[0m[1;32m██[0m[0;32m│[0m
+[0;32m│[0m[1;32m██[0m[2;32m░░░░░░[0m[1;32m██[0m[2;32m░░░░░░[0m[1;32m██[0m[2;32m░░░░░░[0m[1;32m██[0m[2;32m░░░░░░[0m[1;32m██[0m[2;32m░░░░░░[0m[1;32m██[0m[2;32m░░░░░░[0m[1;32m██[0m[2;32m░░░░░░░░░░[0m[1;32m██[0m[2;32m░░░░░░░░░░[0m[1;32m██[0m[2;32m░░░░░░[0m[1;32m██[0m[2;32m░░[0m[1;32m██[0m[2;32m░░░░░░[0m[1;32m██[0m[0;32m│[0m
+[0;32m│[0m[0;32m██[0m[2;32m░░░░░░[0m[0;32m██[0m[2;32m░░░░░░[0m[0;32m██[0m[2;32m░░░░░░[0m[0;32m████████[0m[2;32m░░░░░░░░[0m[0;32m██[0m[2;32m░░░░░░[0m[0;32m██[0m[2;32m░░[0m[0;32m██████[0m[2;32m░░[0m[0;32m████████[0m[2;32m░░░░[0m[0;32m████████[0m[2;32m░░░░[0m[0;32m██████████[0m[0;32m│[0m
+[0;32m│[0m[0;32m██[0m[2;32m░░░░░░[0m[0;32m██[0m[2;32m░░░░░░[0m[0;32m██[0m[2;32m░░░░░░[0m[0;32m██[0m[2;32m░░[0m[0;32m██[0m[2;32m░░░░░░░░░░[0m[0;32m██[0m[2;32m░░░░░░[0m[0;32m██[0m[2;32m░░░░░░[0m[0;32m██[0m[2;32m░░[0m[0;32m██[0m[2;32m░░░░░░░░░░[0m[0;32m██[0m[2;32m░░[0m[0;32m██[0m[2;32m░░░░░░[0m[0;32m██[0m[2;32m░░░░░░[0m[0;32m██[0m[0;32m│[0m
+[0;32m│[0m[0;36m██[0m[2;32m░░░░░░[0m[0;36m██[0m[2;32m░░░░░░[0m[0;36m██[0m[2;32m░░░░░░[0m[0;36m██[0m[2;32m░░░░[0m[0;36m██[0m[2;32m░░░░░░░░[0m[0;36m██[0m[2;32m░░░░░░[0m[0;36m██[0m[2;32m░░░░░░[0m[0;36m██[0m[2;32m░░[0m[0;36m██[0m[2;32m░░░░░░░░░░[0m[0;36m██[0m[2;32m░░░░[0m[0;36m██[0m[2;32m░░░░[0m[0;36m██[0m[2;32m░░░░░░[0m[0;36m██[0m[0;32m│[0m
+[0;32m│[0m[0;36m████████[0m[2;32m░░░░░░[0m[0;36m██████[0m[2;32m░░░░[0m[0;36m██[0m[2;32m░░░░░░[0m[0;36m██[0m[2;32m░░░░[0m[0;36m██████[0m[2;32m░░░░░░[0m[0;36m████████[0m[2;32m░░[0m[0;36m██████████[0m[2;32m░░[0m[0;36m██[0m[2;32m░░░░░░[0m[0;36m██[0m[2;32m░░[0m[0;36m██[0m[2;32m░░░░░░[0m[0;36m██[0m[0;32m│[0m
+[0;32m│[0m[2;32m░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░[0m[0;32m│[0m
+[0;32m└──────────────────────────────────────────────────────────────────────────────────────────────┘[0m
+
+                [0;32m────════[0m[0;36m▓▒░[0m   [1;37mhub[0m[0;36m  ─▶  [0m[1;37mmetrics[0m[0;36m  ─▶  [0m[1;37mgraphs[0m   [1;32m=^.^=[0m   [0;36m░▒▓[0m[0;32m════────[0m
+
+[0;32m════════════════════════════════════════════════════════════════════════════════════════════════[0m
+  [2;37mHUB     :[0m [1;37mikea dirigera[0m               [2;37mOUTPUT  :[0m [0;36mprometheus :8000[0m
+  [2;37mREADS   :[0m [1;37mplugs / sensors / lights[0m    [2;37mIMAGE   :[0m [0;36mlinux/amd64 + arm64[0m
+[0;32m══[0m[0;36m[ [0m[1;32mDASHBOARDS[0m[0;36m ][0m[0;32m════════════════════════════════════════════════════════════════════════════════[0m
+  [1;32mdirigera-overview.json        [0m[0;37mplugs, lights, climate, batteries and devices[0m
+  [1;32mmotorhome-mold.json           [0m[0;37mmold risk for one temperature and humidity sensor[0m
+
+[0;32m────────────────────────────────────────────────────────────────────────────────────────────────[0m
+[2;37m  dirigera-exporter.nfo                                            free-kittens // purr // eof  [0m
+```
+
+[![test](https://img.shields.io/github/actions/workflow/status/free-kittens/dirigera-exporter/test.yml?branch=main&label=test&style=flat-square&color=2ea043)](https://github.com/free-kittens/dirigera-exporter/actions/workflows/test.yml) [![image](https://img.shields.io/github/actions/workflow/status/free-kittens/dirigera-exporter/image.yml?branch=main&label=image&style=flat-square&color=2ea043)](https://github.com/free-kittens/dirigera-exporter/actions/workflows/image.yml) [![release](https://img.shields.io/github/v/release/free-kittens/dirigera-exporter?display_name=tag&sort=semver&style=flat-square&color=2ea043)](https://github.com/free-kittens/dirigera-exporter/releases) [![license](https://img.shields.io/github/license/free-kittens/dirigera-exporter?style=flat-square&color=1b9aaa)](LICENSE) [![conventional commits](https://img.shields.io/badge/conventional%20commits-1.0.0-1b9aaa?style=flat-square)](https://www.conventionalcommits.org)
+
 # Dirigera Prometheus exporter
 
 Reads the devices on an [IKEA Dirigera](https://www.ikea.com/) hub and exposes
@@ -111,7 +143,27 @@ scrape_configs:
       - targets: ["<exporter-host>:8000"]
 ```
 
-### Grafana dashboard
+### Grafana dashboards
+
+Both dashboards are in `dashboards/`. To use one, import the file in Grafana
+(Dashboards, New, Import) and pick your Prometheus data source.
+
+[`dashboards/dirigera-overview.json`](dashboards/dirigera-overview.json) shows
+what the hub reports for every device:
+
+- **Overview:** how many devices there are, how many lights and plugs are on,
+  the power through all plugs now, the energy they used in the time range,
+  and the lowest battery level.
+- **Plugs:** power, current and voltage per plug, energy per plug in the time
+  range, and when each plug was on.
+- **Climate:** temperature and humidity per sensor.
+- **Lights:** when each light was on.
+- **Batteries and devices:** battery levels, emptiest first, and a table of
+  every device with its type, state, battery and the time since the hub last
+  heard from it.
+
+The Job drop-down picks the exporter, if you run more than one. Panels for
+values your devices don't report stay empty.
 
 [`dashboards/motorhome-mold.json`](dashboards/motorhome-mold.json) shows the
 mold risk for one temperature and humidity sensor. It compares the humidity
@@ -120,11 +172,8 @@ model (Hukka & Viitanen 1999): 100 % at 0 °C, 88 % at 5 °C, 82 % at 10 °C and
 80 % from 20 °C. It also shows the margin to that limit, the water in the air,
 the dew point and how much the humidity swings, which shows whether a
 dehumidifier is cycling. I made it for a motorhome, which is why the panels
-say so, but it works for any sensor that reports both values.
-
-To use it, import the file in Grafana (Dashboards, New, Import) and pick your
-Prometheus data source. The Sensor drop-down lists every device with a
-temperature. The outdoor lines use `weather_air_temperature_celsius` and
+say so, but it works for any sensor that reports both values. The Sensor
+drop-down lists every device with a temperature. The outdoor lines use `weather_air_temperature_celsius` and
 `weather_relative_humidity_percent` from a separate weather exporter, and stay
 empty without one.
 
