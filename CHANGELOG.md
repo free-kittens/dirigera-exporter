@@ -8,6 +8,11 @@ the version and `latest`. From 1.1.0 they are for `linux/amd64` and
 
 - Added: a Grafana dashboard for mold risk, `dashboards/motorhome-mold.json`.
   Import it in Grafana. The README explains what it shows.
+- Added: a Grafana dashboard for everything the hub reports,
+  `dashboards/dirigera-overview.json`: plugs, lights, temperature, humidity,
+  batteries and a table of all devices.
+- The README starts with an ANSI banner, built by `scripts/banner.py`. CI
+  checks that it is up to date.
 
 ## 1.1.1 (2026-12-27)
 
