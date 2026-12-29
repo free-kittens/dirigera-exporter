@@ -86,7 +86,9 @@ Releases use [Semantic Versioning](https://semver.org) and are tagged
 `vMAJOR.MINOR.PATCH` on `main`. A renamed or removed metric or setting is a
 breaking change and bumps the major version. The tag's workflow publishes the
 image to `ghcr.io/free-kittens/dirigera-exporter`, and each tag gets a GitHub
-release whose notes are its changelog entry.
+release whose notes are its changelog entry. After a release, point `IMAGES` in
+`.github/workflows/sbom-scan.yml` at the new version and its digest, so the
+daily scan checks what people run.
 
 ## License
 

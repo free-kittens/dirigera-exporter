@@ -1,0 +1,22 @@
+# License policy for grant (BL-05): https://github.com/anchore/grant
+# Licenses the Python dependencies may use, as SPDX ids or patterns. Anything
+# else fails the sbom-scan workflow. The exporter is MIT licensed and
+# published as an image, so dependencies must be permissive: copyleft
+# licenses (GPL, LGPL, AGPL) need Tim's decision first.
+require-license: false
+require-known-license: false
+
+allow:
+  - MIT.*
+  - Apache.*
+  - BSD.*
+  - ISC
+  - 0BSD
+  - MPL.*
+  - CC0.*
+  - Unlicense
+  # Permissive, used by typing-extensions (via pydantic).
+  - PSF-2.0
+
+# Packages whose license grant gets wrong, each with a reason.
+ignore-packages: []
