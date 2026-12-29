@@ -14,6 +14,9 @@ Dockerfile
 docker-compose.yml
 README.md
 dashboards
+tests
+pytest.ini
+requirements-dev.*
 *.sbom
 *.spdx.json
 .venv

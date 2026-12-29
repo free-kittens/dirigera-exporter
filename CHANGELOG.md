@@ -13,6 +13,8 @@ the version and `latest`. From 1.1.0 they are for `linux/amd64` and
   batteries and a table of all devices.
 - The README starts with an ANSI banner, built by `scripts/banner.py`. CI
   checks that it is up to date.
+- Unit tests for plug detection and for turning what the hub reports into
+  metrics, run by CI on every pull request. `pytest` runs them locally.
 
 ## 1.1.1 (2026-12-27)
 
