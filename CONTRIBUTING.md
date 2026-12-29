@@ -36,6 +36,9 @@ python -m compileall -q .
 docker build -t dirigera-exporter .
 ```
 
+If you work with an AI assistant, [AGENTS.md](AGENTS.md) has this repo's
+conventions and rules in a form it reads. Keep it up to date when they change.
+
 ## Making a change
 
 1. Fork the repo (or branch, if you have write access) and create a branch.
