@@ -225,6 +225,44 @@ def test_falls_back_to_the_client_listing_when_get_fails():
     assert value("dirigera_device_on", device_id="lamp-1", name="Window lamp", type="light") == 1
 
 
+def test_a_removed_device_loses_its_metrics():
+    plug = hub_device("plug-1", "Heater", "outlet", isOn=True, currentActivePower=10)
+    main.collect_and_update_metrics(FakeHub([plug]))
+    device = {"device_id": "plug-1", "name": "Heater", "type": "outlet"}
+    assert value("dirigera_device_present", **device) == 1
+
+    # Unpaired: the hub now reports no devices at all. The old series must
+    # go, not keep reporting present=1 and on=1 forever.
+    main.collect_and_update_metrics(FakeHub([]))
+    assert value("dirigera_device_present", **device) is None
+    assert value("dirigera_device_on", **device) is None
+    assert value("dirigera_outlet_on", device_id="plug-1", name="Heater") is None
+
+
+def test_a_renamed_device_loses_its_old_series():
+    main.collect_and_update_metrics(FakeHub([hub_device("plug-1", "Heater", "outlet", isOn=True)]))
+    main.collect_and_update_metrics(
+        FakeHub([hub_device("plug-1", "Studio heater", "outlet", isOn=True)])
+    )
+    assert value("dirigera_device_present", device_id="plug-1", name="Heater", type="outlet") is None
+    assert (
+        value("dirigera_device_present", device_id="plug-1", name="Studio heater", type="outlet")
+        == 1
+    )
+
+
+def test_a_failed_listing_keeps_the_last_known_metrics():
+    main.collect_and_update_metrics(FakeHub([hub_device("plug-1", "Heater", "outlet", isOn=True)]))
+
+    class Broken:
+        pass
+
+    main.collect_and_update_metrics(Broken())
+    device = {"device_id": "plug-1", "name": "Heater", "type": "outlet"}
+    assert value("dirigera_device_present", **device) == 1
+    assert value("dirigera_device_on", **device) == 1
+
+
 def test_a_hub_that_cannot_list_devices_sets_nothing():
     class Broken:
         pass

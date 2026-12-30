@@ -98,6 +98,45 @@ DEVICE_HUMIDITY_PCT = Gauge(
     ["device_id", "name", "type"],
 )
 
+ALL_GAUGES = (
+    OUTLET_ON,
+    OUTLET_POWER_W,
+    OUTLET_CURRENT_ACTIVE_POWER_W,
+    OUTLET_CURRENT_AMPS,
+    OUTLET_CURRENT_VOLTAGE,
+    OUTLET_TOTAL_ENERGY_CONSUMED,
+    DEVICE_PRESENT,
+    DEVICE_ON,
+    DEVICE_POWER_W,
+    DEVICE_BATTERY_PCT,
+    DEVICE_LAST_SEEN,
+    DEVICE_TEMPERATURE_C,
+    DEVICE_HUMIDITY_PCT,
+)
+
+# Label values set by the last successful collection, per gauge. A device
+# that is unpaired or renamed (or stops reporting a value) must not keep its
+# old series: Prometheus would keep scraping the last value forever, so
+# dirigera_device_present would stay 1 for a device that is gone.
+_SEEN_LABELS = {}
+
+
+def _set_metric(gauge, seen, value, **labels):
+    gauge.labels(**labels).set(value)
+    seen.setdefault(gauge, set()).add(tuple(labels[name] for name in gauge._labelnames))
+
+
+def _remove_stale_metrics(seen):
+    """Drop series the latest successful collection did not set again."""
+    global _SEEN_LABELS
+    for gauge in ALL_GAUGES:
+        for stale in _SEEN_LABELS.get(gauge, set()) - seen.get(gauge, set()):
+            try:
+                gauge.remove(*stale)
+            except KeyError:
+                pass
+    _SEEN_LABELS = seen
+
 
 def safe_get(obj, *keys, default=None):
     if obj is None:
@@ -174,7 +213,9 @@ class DirigeraAdapter:
         if hasattr(self.client, "get"):
             try:
                 raw = self.client.get("/devices")
-                if isinstance(raw, list) and len(raw) > 0:
+                if isinstance(raw, list):
+                    # An empty list is a real answer (no devices paired),
+                    # not a failure to fall back from.
                     return raw
             except Exception:
                 # fall back to other listing methods
@@ -243,6 +284,7 @@ def collect_and_update_metrics(client):
         except Exception:
             LOGGER.debug("Raw devices: (could not repr)")
 
+    seen = {}
     outlets = find_outlets(devices)
     LOGGER.info("Found %d outlets", len(outlets))
 
@@ -322,17 +364,18 @@ def collect_and_update_metrics(client):
         except Exception:
             ts = None
 
-        DEVICE_PRESENT.labels(device_id=str(dev_id), name=name, type=dtype).set(1)
-        DEVICE_ON.labels(device_id=str(dev_id), name=name, type=dtype).set(1 if on else 0)
-        DEVICE_POWER_W.labels(device_id=str(dev_id), name=name, type=dtype).set(power)
+        labels = {"device_id": str(dev_id), "name": name, "type": dtype}
+        _set_metric(DEVICE_PRESENT, seen, 1, **labels)
+        _set_metric(DEVICE_ON, seen, 1 if on else 0, **labels)
+        _set_metric(DEVICE_POWER_W, seen, power, **labels)
         if battery_val is not None:
-            DEVICE_BATTERY_PCT.labels(device_id=str(dev_id), name=name, type=dtype).set(battery_val)
+            _set_metric(DEVICE_BATTERY_PCT, seen, battery_val, **labels)
         if temperature_val is not None:
-            DEVICE_TEMPERATURE_C.labels(device_id=str(dev_id), name=name, type=dtype).set(temperature_val)
+            _set_metric(DEVICE_TEMPERATURE_C, seen, temperature_val, **labels)
         if humidity_val is not None:
-            DEVICE_HUMIDITY_PCT.labels(device_id=str(dev_id), name=name, type=dtype).set(humidity_val)
+            _set_metric(DEVICE_HUMIDITY_PCT, seen, humidity_val, **labels)
         if ts is not None:
-            DEVICE_LAST_SEEN.labels(device_id=str(dev_id), name=name, type=dtype).set(ts)
+            _set_metric(DEVICE_LAST_SEEN, seen, ts, **labels)
 
     # Update outlet-specific metrics for backward compatibility and expose outlet-specific measurements
     for dev, name in outlets:
@@ -344,18 +387,23 @@ def collect_and_update_metrics(client):
             current_voltage = extract_device_attribute(dev, "currentVoltage", "current_voltage")
             total_energy_consumed = extract_device_attribute(dev, "totalEnergyConsumed", "total_energy_consumed")
 
-            OUTLET_ON.labels(device_id=str(dev_id), name=name).set(1 if on else 0)
-            OUTLET_POWER_W.labels(device_id=str(dev_id), name=name).set(power)
+            labels = {"device_id": str(dev_id), "name": name}
+            _set_metric(OUTLET_ON, seen, 1 if on else 0, **labels)
+            _set_metric(OUTLET_POWER_W, seen, power, **labels)
             if current_active_power is not None:
-                OUTLET_CURRENT_ACTIVE_POWER_W.labels(device_id=str(dev_id), name=name).set(float(current_active_power))
+                _set_metric(OUTLET_CURRENT_ACTIVE_POWER_W, seen, float(current_active_power), **labels)
             if current_amps is not None:
-                OUTLET_CURRENT_AMPS.labels(device_id=str(dev_id), name=name).set(float(current_amps))
+                _set_metric(OUTLET_CURRENT_AMPS, seen, float(current_amps), **labels)
             if current_voltage is not None:
-                OUTLET_CURRENT_VOLTAGE.labels(device_id=str(dev_id), name=name).set(float(current_voltage))
+                _set_metric(OUTLET_CURRENT_VOLTAGE, seen, float(current_voltage), **labels)
             if total_energy_consumed is not None:
-                OUTLET_TOTAL_ENERGY_CONSUMED.labels(device_id=str(dev_id), name=name).set(float(total_energy_consumed))
+                _set_metric(OUTLET_TOTAL_ENERGY_CONSUMED, seen, float(total_energy_consumed), **labels)
         except Exception:
             LOGGER.exception("Failed to update metrics for device %s", dev_id)
+
+    # Only prune after a successful listing: a hub that cannot be reached
+    # keeps its last known metrics instead of flapping to empty.
+    _remove_stale_metrics(seen)
 
 
 def build_client():
