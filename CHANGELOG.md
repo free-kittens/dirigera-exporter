@@ -6,6 +6,11 @@ the version and `latest`. From 1.1.0 they are for `linux/amd64` and
 
 ## Unreleased
 
+- Fixed: a device that is unpaired or renamed no longer keeps its old
+  metrics. After each successful poll the exporter drops series it did not
+  set again, so `dirigera_device_present` stops reporting a removed device
+  as present. A hub that cannot be reached still keeps its last known
+  metrics.
 - Added: a Grafana dashboard for mold risk, `dashboards/motorhome-mold.json`.
   Import it in Grafana. The README explains what it shows.
 - Added: a Grafana dashboard for everything the hub reports,
